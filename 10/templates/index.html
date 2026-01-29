@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sentiment Analyzer</title>
+</head>
+<body>
+
+<h2>Enter text to analyze:</h2>
+
+<form action="/predict" method="post">
+    <textarea name="text" rows="4" cols="50" placeholder="Type your text here..." required></textarea><br><br>
+    <button type="submit">Predict</button>
+</form>
+
+{% if prediction %}
+    <h3>Input: {{ input_text }}</h3>
+    <h2>Prediction: {{ prediction }}</h2>
+{% endif %}
+
+{% if error %}
+    <p style="color:red;">{{ error }}</p>
+{% endif %}
+
+</body>
+</html>
